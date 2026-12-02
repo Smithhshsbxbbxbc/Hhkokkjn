@@ -20,6 +20,14 @@ jobs:
         with:
           gradle-version: 8.9
 
+      # Если в репозиторий залит архив RageLauncher.zip, распаковываем его
+      - name: Unzip project
+        run: |
+          if [ -f RageLauncher.zip ] && [ -z "$(find . -name settings.gradle.kts -not -path './.git/*' | head -n1)" ]; then
+            mkdir -p project
+            unzip -q -o RageLauncher.zip -d project
+          fi
+
       # Ищем, где лежит проект (в корне или во вложенной папке)
       - name: Find project
         id: p
